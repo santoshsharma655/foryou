@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For You ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: radial-gradient(circle at 50% 45%, #1d0933 0%, #0b0316 56%, #040108 100%);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.06); }
+    }
+
+    @keyframes borderShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .animate-fade-up {
+      animation: fadeInUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-fade-up-delay {
+      opacity: 0;
+      animation: fadeInUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+    }
+
+    .animate-float {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    .aurora-glow {
+      animation: pulseGlow 6s ease-in-out infinite;
+    }
+
+    /* Palette-matched Royal Plum, Warm Gold & Soft Rose border */
+    .rgb-card-frame {
+      background: linear-gradient(135deg, rgba(245, 185, 113, 0.42), rgba(168, 85, 247, 0.32), rgba(244, 143, 177, 0.36), rgba(251, 191, 36, 0.38));
+      background-size: 300% 300%;
+      animation: borderShimmer 8s ease infinite;
+    }
+  </style>
+</head>
+<body class="w-screen h-screen relative flex items-center justify-center p-2 sm:p-4 text-white font-body">
+
+  <!-- Ambient Glows matched to the reference color palette -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="aurora-glow absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[560px] sm:h-[560px] rounded-full bg-gradient-to-tr from-amber-300/15 via-purple-600/20 to-rose-300/15 blur-3xl"></div>
+    <div class="aurora-glow absolute bottom-8 left-1/2 -translate-x-1/2 w-[300px] h-[220px] sm:w-[480px] sm:h-[260px] rounded-full bg-purple-700/20 blur-3xl"></div>
+  </div>
+
+  <!-- Showcase Card Container -->
+  <div class="rgb-card-frame relative z-10 w-full max-w-5xl h-[97vh] sm:h-[95vh] rounded-[28px] p-[1.5px] shadow-[0_20px_80px_rgba(0,0,0,0.9)] animate-fade-up">
+    <div class="w-full h-full rounded-[26.5px] bg-[#090312]/90 backdrop-blur-xl flex flex-col justify-between overflow-hidden relative">
+
+      <!-- Top Card Header -->
+      <header class="relative z-20 pt-3 sm:pt-4 px-4 text-center pointer-events-none">
+        <p class="font-cinzel text-[9px] sm:text-[10px] tracking-[0.38em] uppercase text-amber-200/85">
+          Special Memory Card
+        </p>
+        <h1 class="font-script text-3xl sm:text-5xl bg-gradient-to-r from-amber-100 via-rose-200 to-amber-200 bg-clip-text text-transparent drop-shadow-[0_2px_14px_rgba(251,191,36,0.3)] leading-tight">
+          For You
+        </h1>
+      </header>
+
+      <!-- Main Portrait Canvas Area -->
+      <main class="relative z-10 flex-1 w-full min-h-0 flex items-center justify-center">
+        <canvas id="canvas" class="block w-full h-full"></canvas>
+      </main>
+
+      <!-- Bottom Card Message -->
+      <footer class="relative z-20 pb-3.5 sm:pb-5 px-4 sm:px-8 text-center animate-fade-up-delay pointer-events-none">
+        <div class="animate-float max-w-lg mx-auto rounded-2xl bg-[#160828]/55 border border-amber-200/15 px-4 py-2 sm:px-6 sm:py-2.5 backdrop-blur-md">
+          <p class="text-xs sm:text-sm md:text-[15px] font-light tracking-wide text-amber-50/95 leading-relaxed">
+            Your smile brings warmth, light, and joy to every room — sending you <span class="text-rose-200 font-medium">endless love</span> and <span class="text-amber-200 font-medium">genuine care</span> always.
+          </p>
+          <div class="mt-1 flex items-center justify-center gap-2 text-[10px] sm:text-xs text-amber-200/85 tracking-widest uppercase">
+            <span>♥ Love</span>
+            <span class="text-amber-100/35">•</span>
+            <span>✦ Care</span>
+            <span class="text-amber-100/35">•</span>
+            <span>Always Special</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    const CHARS = " .:-=+*#%@";
+
+    // Auto animation cycle interval: every 35 seconds (within 30-45s window)
+    const AUTO_CYCLE_INTERVAL_MS = 35000;
+
+    let particles = [];
+    let sparkles = [];
+    let loveCareItems = [];
+    let balloons = [];
+    let animationId = null;
+    let startTime = 0;
+    let lastCycleTime = 0;
+    let loadedImg = null;
+    let cellSize = 3.2;
+
+    const portraitBox = {
+      left: 0,
+      right: 0,
+      top: 0,
+      bottom: 0,
+      centerX: 0,
+      centerY: 0
+    };
+
+    const pointer = {
+      x: -9999,
+      y: -9999,
+      active: false,
+      overImage: false
+    };
+
+    let lastLoveSpawn = 0;
+    let lastBalloonSpawn = 0;
+
+    function getOptimalCellSize() {
+      const w = window.innerWidth;
+      if (w < 480) return 2.4;
+      if (w < 900) return 2.9;
+      return 3.2;
+    }
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cellSize = getOptimalCellSize();
+      return { width: rect.width, height: rect.height };
+    }
+
+    function isPointOverImage(x, y) {
+      return (
+        x >= portraitBox.left &&
+        x <= portraitBox.right &&
+        y >= portraitBox.top &&
+        y <= portraitBox.bottom
+      );
+    }
+
+    function updatePointerState(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = clientX - rect.left;
+      pointer.y = clientY - rect.top;
+      pointer.active = true;
+      pointer.overImage = isPointOverImage(pointer.x, pointer.y);
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      updatePointerState(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('mouseleave', () => {
+      pointer.active = false;
+      pointer.overImage = false;
+      pointer.x = -9999;
+      pointer.y = -9999;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        updatePointerState(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        updatePointerState(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    class AmbientSparkle {
+      constructor(w, h) {
+        this.reset(w, h, true);
+      }
+      reset(w, h, randomY = false) {
+        this.x = Math.random() * w;
+        this.y = randomY ? Math.random() * h : h + 10;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.speedY = Math.random() * 0.35 + 0.12;
+        this.drift = (Math.random() - 0.5) * 0.25;
+        this.phase = Math.random() * Math.PI * 2;
+        // Strictly reference image palette: warm gold, soft rose, ivory & royal violet
+        const themeSparks = ['253, 214, 155', '249, 168, 212', '216, 180, 254', '254, 243, 199'];
+        this.color = themeSparks[Math.floor(Math.random() * themeSparks.length)];
+      }
+      update(w, h) {
+        this.y -= this.speedY;
+        this.x += this.drift + Math.sin(this.y * 0.02 + this.phase) * 0.2;
+        if (this.y < -10) this.reset(w, h, false);
+      }
+      draw(time) {
+        const alpha = 0.22 + 0.36 * Math.sin(time * 2.2 + this.phase);
+        ctx.fillStyle = `rgba(${this.color}, ${Math.max(0, alpha)})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    class LoveCareParticle {
+      constructor(x, y) {
+        this.x = x + (Math.random() - 0.5) * 45;
+        this.y = y + (Math.random() - 0.5) * 25;
+        this.vx = (Math.random() - 0.5) * 1.4;
+        this.vy = -(Math.random() * 1.8 + 1.3);
+        this.alpha = 1;
+        this.life = 0;
+        this.maxLife = 75 + Math.random() * 35;
+        this.swayPhase = Math.random() * Math.PI * 2;
+
+        const tokens = [
+          { text: '♥', color: '#f9a8d4', size: 16 },
+          { text: '❤', color: '#fda4af', size: 15 },
+          { text: 'Love', color: '#fde68a', size: 11 },
+          { text: 'Care', color: '#e9d5ff', size: 11 },
+          { text: '✦', color: '#fcd34d', size: 14 }
+        ];
+        const chosen = tokens[Math.floor(Math.random() * tokens.length)];
+        this.text = chosen.text;
+        this.color = chosen.color;
+        this.size = chosen.size;
+      }
+
+      update() {
+        this.life++;
+        this.x += this.vx + Math.sin(this.life * 0.08 + this.swayPhase) * 0.75;
+        this.y += this.vy;
+        this.vy *= 0.992;
+        this.alpha = Math.max(0, 1 - this.life / this.maxLife);
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.font = `700 ${this.size}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillStyle = this.color;
+        ctx.shadowColor = this.color;
+        ctx.shadowBlur = 10;
+        ctx.fillText(this.text, this.x, this.y);
+        ctx.restore();
+      }
+    }
+
+    class Balloon {
+      constructor(x, y, canvasH) {
+        this.x = x + (Math.random() - 0.5) * 50;
+        this.y = Math.min(canvasH - 12, Math.max(40, y + (Math.random() - 0.5) * 30));
+        this.vx = (Math.random() - 0.5) * 0.8;
+        this.vy = -(Math.random() * 1.6 + 1.2);
+        this.rx = 10 + Math.random() * 5;
+        this.ry = 12.5 + Math.random() * 6;
+        this.alpha = 0.95;
+        this.life = 0;
+        this.maxLife = 130 + Math.random() * 50;
+        this.phase = Math.random() * Math.PI * 2;
+
+        // Matched to the royal plum, gold, rose & soft violet palette
+        const balloonColors = [
+          { main: '#f5b971', hi: '#fffbeb' }, // Warm Gold
+          { main: '#f48fb1', hi: '#fdf2f8' }, // Soft Rose
+          { main: '#c084fc', hi: '#faf5ff' }, // Royal Lavender
+          { main: '#e879f9', hi: '#fdf4ff' }, // Orchid Plum
+          { main: '#fcd34d', hi: '#fefce8' }  // Champagne Gold
+        ];
+        const c = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+        this.mainColor = c.main;
+        this.hiColor = c.hi;
+      }
+
+      update() {
+        this.life++;
+        this.x += this.vx + Math.sin(this.life * 0.05 + this.phase) * 0.9;
+        this.y += this.vy;
+        if (this.life > this.maxLife * 0.7) {
+          this.alpha = Math.max(0, this.alpha - 0.025);
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.translate(this.x, this.y);
+
+        ctx.strokeStyle = 'rgba(253, 230, 138, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, this.ry + 2);
+        ctx.quadraticCurveTo(Math.sin(this.life * 0.1) * 4, this.ry + 12, 0, this.ry + 22);
+        ctx.stroke();
+
+        ctx.fillStyle = this.mainColor;
+        ctx.beginPath();
+        ctx.moveTo(-2.5, this.ry);
+        ctx.lineTo(2.5, this.ry);
+        ctx.lineTo(0, this.ry + 3.5);
+        ctx.closePath();
+        ctx.fill();
+
+        const grad = ctx.createRadialGradient(-this.rx * 0.35, -this.ry * 0.35, 1.5, 0, 0, this.ry * 1.1);
+        grad.addColorStop(0, this.hiColor);
+        grad.addColorStop(0.35, this.mainColor);
+        grad.addColorStop(1, '#1b0731');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, this.rx, this.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+    }
+
+    class CharParticle {
+      constructor(targetX, targetY, r, g, b, brightness, edgeFade, char, centerX, centerY) {
+        this.targetX = targetX;
+        this.targetY = targetY;
+        this.centerX = centerX;
+        this.centerY = centerY;
+
+        this.r = r;
+        this.g = g;
+        this.b = b;
+        this.brightness = brightness;
+        this.edgeFade = edgeFade;
+        this.char = char;
+        this.baseChar = char;
+        this.phase = Math.random() * Math.PI * 2;
+
+        this.triggerSwirlFromCenter();
+      }
+
+      triggerSwirlFromCenter() {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = Math.random() * 110 + 10;
+        this.x = this.centerX + Math.cos(angle) * radius;
+        this.y = this.centerY + Math.sin(angle) * radius;
+
+        this.vx = -Math.sin(angle) * 5.5;
+        this.vy = Math.cos(angle) * 5.5;
+
+        const distFromCenter = Math.hypot(this.targetX - this.centerX, this.targetY - this.centerY);
+        this.delay = Math.min(950, distFromCenter * 2.0 + Math.random() * 200);
+      }
+
+      update(elapsed, time) {
+        if (elapsed < this.delay) return;
+
+        const ease = 0.1;
+        const waveX = Math.sin(this.targetY * 0.02 - time * 1.9 + this.targetX * 0.008) * 0.55;
+        const waveY = Math.cos(this.targetX * 0.02 - time * 1.5) * 0.3;
+
+        const dx = (this.targetX + waveX) - this.x;
+        const dy = (this.targetY + waveY) - this.y;
+
+        this.vx = this.vx * 0.8 + dx * ease;
+        this.vy = this.vy * 0.8 + dy * ease;
+
+        this.x += this.vx;
+        this.y += this.vy;
+        this.char = this.baseChar;
+      }
+
+      draw(elapsed, time) {
+        if (elapsed < this.delay) return;
+
+        const progress = Math.min(1, (elapsed - this.delay) / 600) * this.edgeFade;
+        if (progress <= 0.02) return;
+
+        // Warm gold & rose-plum shimmer strictly within the reference palette
+        const wave = Math.sin(time * 2.2 - this.targetY * 0.015 + this.phase);
+
+        const finalR = clampColor(this.r + Math.max(0, wave) * 24);
+        const finalG = clampColor(this.g + Math.max(0, wave) * 14);
+        const finalB = clampColor(this.b + Math.max(0, -wave) * 18);
+
+        if (this.brightness > 0.52) {
+          // Warm gold highlight fringe
+          ctx.fillStyle = `rgba(253, 214, 155, ${(0.16 * progress).toFixed(2)})`;
+          ctx.fillText(this.char, this.x - 0.75, this.y);
+
+          // Soft rose-lavender fringe
+          ctx.fillStyle = `rgba(244, 143, 177, ${(0.16 * progress).toFixed(2)})`;
+          ctx.fillText(this.char, this.x + 0.75, this.y);
+        }
+
+        ctx.fillStyle = `rgba(${finalR | 0}, ${finalG | 0}, ${finalB | 0}, ${progress.toFixed(3)})`;
+        ctx.fillText(this.char, this.x, this.y);
+      }
+    }
+
+    function replayAutoAnimation(now) {
+      startTime = now;
+      lastCycleTime = now;
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].triggerSwirlFromCenter();
+      }
+    }
+
+    function buildScene(img, viewW, viewH) {
+      particles = [];
+      sparkles = [];
+
+      for (let i = 0; i < 36; i++) {
+        sparkles.push(new AmbientSparkle(viewW, viewH));
+      }
+
+      // Fit height automatically and calculate width naturally from photo aspect ratio (big & uncropped)
+      const imgAspect = img.naturalWidth / img.naturalHeight;
+      let drawH = Math.max(220, viewH * 0.96);
+      let drawW = drawH * imgAspect;
+
+      const maxW = viewW * 0.96;
+      if (drawW > maxW) {
+        drawW = maxW;
+        drawH = drawW / imgAspect;
+      }
+
+      const cols = Math.max(36, Math.floor(drawW / cellSize));
+      const rows = Math.max(36, Math.floor(drawH / cellSize));
+
+      const offCanvas = document.createElement('canvas');
+      const offCtx = offCanvas.getContext('2d');
+      offCanvas.width = cols;
+      offCanvas.height = rows;
+
+      offCtx.imageSmoothingEnabled = true;
+      offCtx.imageSmoothingQuality = 'high';
+      offCtx.drawImage(img, 0, 0, cols, rows);
+
+      const imgData = offCtx.getImageData(0, 0, cols, rows).data;
+
+      const gridW = cols * cellSize;
+      const gridH = rows * cellSize;
+      const offsetX = (viewW - gridW) / 2;
+      const offsetY = (viewH - gridH) / 2;
+      const centerX = viewW / 2;
+      const centerY = viewH / 2;
+
+      portraitBox.left = offsetX;
+      portraitBox.right = offsetX + gridW;
+      portraitBox.top = offsetY;
+      portraitBox.bottom = offsetY + gridH;
+      portraitBox.centerX = centerX;
+      portraitBox.centerY = centerY;
+
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const idx = (y * cols + x) * 4;
+          let r = imgData[idx];
+          let g = imgData[idx + 1];
+          let b = imgData[idx + 2];
+          const a = imgData[idx + 3];
+
+          if (a < 40) continue;
+
+          const nx = (x / (cols - 1)) * 2 - 1;
+          const ny = (y / (rows - 1)) * 2 - 1;
+          const radialDist = Math.hypot(nx * 0.92, ny * 0.95);
+          if (radialDist > 1.12) continue;
+          const edgeFade = radialDist > 0.78 ? Math.max(0, 1 - (radialDist - 0.78) / 0.34) : 1;
+
+          // Blend facial tones into the warm golden-amber, soft rose & plum palette
+          r = clampColor((r - 128) * 1.15 + 148);
+          g = clampColor((g - 128) * 1.12 + 132);
+          b = clampColor((b - 128) * 1.12 + 142);
+
+          const brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+          const charIndex = Math.min(
+            CHARS.length - 1,
+            Math.max(1, Math.floor(brightness * (CHARS.length - 1)))
+          );
+          const char = CHARS[charIndex];
+
+          const targetX = offsetX + x * cellSize + cellSize * 0.5;
+          const targetY = offsetY + y * cellSize + cellSize * 0.5;
+
+          particles.push(
+            new CharParticle(targetX, targetY, r, g, b, brightness, edgeFade, char, centerX, centerY)
+          );
+        }
+      }
+
+      const now = performance.now();
+      startTime = now;
+      lastCycleTime = now;
+    }
+
+    function clampColor(val) {
+      return Math.max(0, Math.min(255, val));
+    }
+
+    function spawnHoverEffects(now, viewH) {
+      if (!pointer.active) return;
+
+      if (pointer.overImage) {
+        if (now - lastLoveSpawn > 95) {
+          loveCareItems.push(new LoveCareParticle(pointer.x, pointer.y));
+          if (Math.random() > 0.55) {
+            loveCareItems.push(new LoveCareParticle(pointer.x, pointer.y));
+          }
+          lastLoveSpawn = now;
+        }
+      } else {
+        if (now - lastBalloonSpawn > 170) {
+          balloons.push(new Balloon(pointer.x, pointer.y, viewH));
+          lastBalloonSpawn = now;
+        }
+      }
+    }
+
+    function animate(now) {
+      if (now - lastCycleTime >= AUTO_CYCLE_INTERVAL_MS) {
+        replayAutoAnimation(now);
+      }
+
+      const elapsed = now - startTime;
+      const time = now * 0.001;
+      const rect = canvas.getBoundingClientRect();
+      const viewW = rect.width;
+      const viewH = rect.height;
+
+      ctx.clearRect(0, 0, viewW, viewH);
+
+      spawnHoverEffects(now, viewH);
+
+      for (let i = 0; i < sparkles.length; i++) {
+        sparkles[i].update(viewW, viewH);
+        sparkles[i].draw(time);
+      }
+
+      ctx.font = `700 ${Math.max(3.5, cellSize + 0.8)}px "Courier New", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update(elapsed, time);
+        particles[i].draw(elapsed, time);
+      }
+
+      for (let i = balloons.length - 1; i >= 0; i--) {
+        balloons[i].update();
+        balloons[i].draw();
+        if (balloons[i].alpha <= 0 || balloons[i].y < -45) {
+          balloons.splice(i, 1);
+        }
+      }
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let i = loveCareItems.length - 1; i >= 0; i--) {
+        loveCareItems[i].update();
+        loveCareItems[i].draw();
+        if (loveCareItems[i].alpha <= 0) {
+          loveCareItems[i].splice(i, 1);
+        }
+      }
+
+      animationId = requestAnimationFrame(animate);
+    }
+
+    function init() {
+      const dims = resizeCanvas();
+      const img = new Image();
+      img.onload = () => {
+        loadedImg = img;
+        if (animationId) cancelAnimationFrame(animationId);
+        buildScene(img, dims.width, dims.height);
+        animationId = requestAnimationFrame(animate);
+      };
+      img.src = 'photo.jpeg';
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const dims = resizeCanvas();
+        if (loadedImg) {
+          buildScene(loadedImg, dims.width, dims.height);
+        }
+      }, 150);
+    });
+
+    init();
+  </script>
+</body>
+</html>
